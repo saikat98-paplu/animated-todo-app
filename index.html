@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="todo-app">
+            <h2>Todo List 
+                <svg xmlns="http://www.w3.org/2000/svg" class="todo-icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                    <polyline points="9 11 12 14 22 4"></polyline>
+                </svg>
+            </h2>
+            <div class="row">
+                <input type="text" id="input-box" placeholder="Add your text">
+                <input type="datetime-local" id="datetime-picker">
+                <button>Add</button>
+            </div>
+            <ul id="list-container"></ul>
+            <div class="controls">
+                <button id="remove-completed-btn">Remove Completed</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

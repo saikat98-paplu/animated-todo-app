@@ -1,0 +1,222 @@
+/* General Body Styles */
+body {
+    font-family: 'Poppins', sans-serif; /* A nice modern font */
+    /* A fun, cartoonish background from Pexels */
+    background-image: url('https://images.pexels.com/photos/7130473/pexels-photo-7130473.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* Container for the app */
+.container {
+    width: 100%;
+    max-width: 540px;
+    background: rgba(255, 255, 255, 0.85); /* Semi-transparent white */
+    backdrop-filter: blur(8px); /* Frosted glass effect */
+    -webkit-backdrop-filter: blur(8px); /* Safari support */
+    margin: 20px;
+    padding: 40px 30px 70px;
+    border-radius: 15px; /* A bit more modern rounding */
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* App header */
+.todo-app h2 {
+    color: #002765;
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.todo-app h2 .todo-icon {
+    margin-left: 10px;
+}
+
+/* Input row */
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #edeef0;
+    border-radius: 30px;
+    padding-left: 20px;
+    padding-right: 5px; /* Space for the button */
+    margin-bottom: 25px;
+    gap: 10px;
+}
+
+input[type="text"] {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 10px;
+    font-size: 16px;
+    min-width: 0; /* Fix for flexbox overflow */
+}
+
+input[type="datetime-local"] {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: 'Poppins', sans-serif;
+    color: #555;
+    font-size: 14px;
+}
+
+button {
+    border: none;
+    outline: none;
+    padding: 16px 40px;
+    background: #ff5945;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 40px;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+button:hover {
+    background: #e04a38;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* Task List */
+ul {
+    padding: 0;
+}
+
+ul li {
+    list-style: none;
+    font-size: 17px;
+    padding: 12px 8px 12px 50px;
+    user-select: none;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.2s ease;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+ul li:last-child {
+    border-bottom: none;
+}
+
+/* --- ANIMATION: Hover effect --- */
+ul li:hover {
+    background: #f5f5f5;
+}
+
+/* Custom checkbox circle */
+ul li::before {
+    content: '';
+    position: absolute;
+    height: 28px;
+    width: 28px;
+    border-radius: 50%;
+    background-color: #fff;
+    border: 1px solid #c5c5c5;
+    top: 50%;
+    left: 8px;
+    transform: translateY(-50%);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Checked state for list item */
+ul li.checked {
+    color: #555;
+    text-decoration: line-through;
+    text-decoration-color: #ff5945;
+}
+
+/* Checked state for custom checkbox */
+ul li.checked::before {
+    background-color: #ff5945;
+    border-color: #ff5945;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E");
+    background-size: 18px;
+    background-position: center;
+    background-repeat: no-repeat;
+    animation: checkmark-pop 0.4s ease-in-out;
+}
+
+/* Task date/time display */
+.task-datetime {
+    display: block;
+    font-size: 13px;
+    color: #888;
+    margin-top: 5px;
+}
+
+/* Delete button (span) */
+span.delete-btn {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    font-size: 22px;
+    color: #555;
+    line-height: 40px;
+    text-align: center;
+    border-radius: 50%;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+span.delete-btn:hover {
+    background: #edeef0;
+    color: #ff5945;
+}
+
+/* --- ANIMATIONS --- */
+
+/* 1. Fade in for new tasks */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in { animation: fadeIn 0.4s ease-out; }
+
+/* 2. Fade out for deleted tasks */
+@keyframes fadeOut {
+    from { opacity: 1; transform: scale(1); }
+    to { opacity: 0; transform: scale(0.9); }
+}
+
+.fade-out { animation: fadeOut 0.3s ease-in forwards; }
+
+/* 3. Pop animation for checkmark */
+@keyframes checkmark-pop {
+    0% { transform: translateY(-50%) scale(0.8); opacity: 0.5; }
+    50% { transform: translateY(-50%) scale(1.1); opacity: 1; }
+    100% { transform: translateY(-50%) scale(1); }
+}
+
+/* --- CONTROLS SECTION --- */
+.controls {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+#remove-completed-btn {
+    background: #777; /* A more subtle color */
+    padding: 10px 20px;
+    font-size: 14px;
+}
+
+#remove-completed-btn:hover {
+    background: #555;
+}
